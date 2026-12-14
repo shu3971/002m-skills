@@ -42,19 +42,19 @@
 
 技能：跑 `python3 scripts/002m-gen.py gen --prompt "<英文提示词>" --out ~/Desktop/002m-cyber.png`（不带 --photo），纯文生图。并提醒用户：没照片是纯凭提示词画的，不保脸；想要自己的脸，传一张照片再生成。
 
-## 例 6：套图换脸（批量）
+## 例 6：双人婚纱照（单张）
 
-用户：这 3 张写真的脸都换成我这张自拍（附头像 selfie.jpg 和 ref1.jpg、ref2.jpg、ref3.jpg）
+用户：给我和伴侣拍一张中式婚纱照（附两张自拍：A.jpg 是我，B.jpg 是伴侣）
 
 技能：
-1. 先跑 `python3 scripts/002m-gen.py status`：免费剩 2 张，告诉用户“3 张里这次能出 2 张，第 3 张会因额度不足失败（失败不扣）”。
-2. 跑：
-   `python3 scripts/002m-gen.py faceswap --avatar selfie.jpg --ref ref1.jpg --ref ref2.jpg --ref ref3.jpg --out ~/Desktop/002m-faceswap`
-3. 回复：成功 2 张、跳过 1 张（额度不足），文件在 ~/Desktop/002m-faceswap，衣服和背景保持原样，只换了脸。
+1. 先确认：A 是左边那位、B 是右边那位（底图里左右站位决定换谁的脸，不按性别猜）；并确认伴侣知情同意。
+2. 跑 `python3 scripts/002m-gen.py wedding --avatar-a /Users/xxx/A.jpg --avatar-b /Users/xxx/B.jpg --template wedding-a1 --out ~/Desktop/002m-wedding`，出 1 张秀禾服园林双人婚纱照，存为 `wedding-a1-wedding.png`。
+3. 成功后回复：图已保存，本次扣了 2 次额度（每设备首张双人只扣 1 次）。失败不扣额度，可换头像重试。
 
-## 例 7：参考图格式不支持
+## 例 7：一键出整套婚纱照
 
-用户：这几张 HEIC 能换吗？
+用户：把中式喜嫁那一套 3 张全出了
 
-技能：脚本只认 JPG/PNG。先让用户转成 JPG（macOS 预览“导出”或 `sips -s format jpeg`），再跑 faceswap；不要自己装第三方库转码。
-
+技能：
+1. 跑 `python3 scripts/002m-gen.py wedding --avatar-a /Users/xxx/A.jpg --avatar-b /Users/xxx/B.jpg --set A --out ~/Desktop/002m-wedding`，3 张（wedding-a1/a2/a3）逐张出，失败一张跳过继续。
+2. 成功后回复：3 张已保存到 ~/Desktop/002m-wedding，本次扣了 6 次额度（首套只扣 5 次）。想一次出完整套 12 张双人，买婚纱套系包（24 张 ¥9.9）。
